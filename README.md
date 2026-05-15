@@ -104,7 +104,7 @@ Loads the prebuilt graph and runs A* between GNSS waypoints.
 - Runs A* across each consecutive pair of waypoints using the `rustworkx` graph library
 - Saves the resulting path to `artifacts/path.npy`
 
-**This step is fast and can be re-run with different waypoints without rebuilding the graph.**
+**This step can be re-run with different waypoints without rebuilding the graph (i.e. step1 only needs to be completed once for a given dataset)**
 
 **3. Visualize** (`scripts/visualize.py`)
 
