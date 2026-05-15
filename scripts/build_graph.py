@@ -4,6 +4,7 @@ Saves nodes.npy, edges.npy, and meta.json (containing source EPSG) into artifact
 """
 import sys
 import json
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -20,12 +21,19 @@ from pathgen.pathplanning.graph_builder import build_graph_vectorized
 def main():
     laz_path = input("Enter LAZ file path: ").strip()
 
+    t0 = time.perf_counter()
     points = load_and_clean_lidar(laz_path)
     with laspy.open(laz_path) as laz:
         epsg = laz.header.parse_crs().to_epsg()
+    print(f"Load + clean : {time.perf_counter() - t0:.2f}s  ({len(points)} points)")
 
+    t0 = time.perf_counter()
     neighbour_indices, neighbour_distances = build_knn(points)
+    print(f"KNN          : {time.perf_counter() - t0:.2f}s")
+
+    t0 = time.perf_counter()
     edges = build_graph_vectorized(points, neighbour_indices, neighbour_distances)
+    print(f"Graph build  : {time.perf_counter() - t0:.2f}s  ({len(edges)} edges)")
 
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     np.save(NODES_PATH, points)
