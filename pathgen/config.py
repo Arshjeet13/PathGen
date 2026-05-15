@@ -24,6 +24,3 @@ META_PATH = ARTIFACTS_DIR / "meta.json"
 # Wheel width: 8 in   Wheel diameter: 8.5 in
 # Ground Clearance w/ arm: 8.5 in   Ground clearance w/o arm: 13 in
 # Rover width: 31 in  Rover length: 39 in
-# MDRS test waypoints:
-#   start:   38.4063   -110.7918   1332
-#   target1: 38.406287 -110.788432 1332
