@@ -1,9 +1,12 @@
+# Loads a LiDAR .laz file and downsamples it to at most 5 spatially spread points per
+# 1m² grid cell, preserving terrain shape while reducing point count for graph building.
+
 import numpy as np
-from collections import defaultdict
 import laspy
 
 from ..config import CELL_SIZE
 
+# Normalized target positions within each cell (0–1). One point is kept near each.
 _TARGETS = np.array([
     [0.50, 0.50],
     [0.25, 0.25],
@@ -23,19 +26,23 @@ def load_and_clean_lidar(path, cell_size=CELL_SIZE):
 
     cell_idx = np.floor(shifted / cell_size).astype(int)
 
-    cells = defaultdict(list)
-    for i, (cx, cy) in enumerate(cell_idx):
-        cells[(cx, cy)].append(i)
+    # Encode 2D cell index as a single integer for numpy-based grouping.
+    # cy is in [0, width-1] so cx*width+cy is unique for every (cx, cy) pair.
+    width = cell_idx[:, 1].max() + 1
+    cell_flat = cell_idx[:, 0] * width + cell_idx[:, 1]
+    sort_order = np.argsort(cell_flat, kind='stable')
+    sorted_cells = cell_flat[sort_order]
+    boundaries = np.flatnonzero(np.diff(sorted_cells)) + 1
+    groups = np.split(sort_order, boundaries)
 
     kept_indices = []
 
-    for (cx, cy), inds in cells.items():
-        inds = np.array(inds)
-
+    for inds in groups:
         if len(inds) < len(_TARGETS):
             kept_indices.extend(inds)
             continue
 
+        cx, cy = cell_idx[inds[0]]
         pts = all_points[inds]
         cell_origin = xy_min + np.array([cx, cy]) * cell_size
         local_xy = (pts[:, :2] - cell_origin) / cell_size
@@ -48,6 +55,4 @@ def load_and_clean_lidar(path, cell_size=CELL_SIZE):
             kept_indices.append(inds[idx])
             available[idx] = False
 
-    kept_indices = np.array(kept_indices)
-    kept_indices = kept_indices[np.argsort(kept_indices)]
-    return all_points[kept_indices]
+    return all_points[np.array(kept_indices)]
