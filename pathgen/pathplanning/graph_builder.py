@@ -4,7 +4,7 @@ from ..utils.geo_helpers import compute_edge_weight_vectorized
 
 
 def build_graph_vectorized(points, neighbour_indices, neighbour_distances):
-    """Return edges as an (M, 3) array of [a, b, weight] with a < b, slope-filtered."""
+    """Return edges as an (M, 3) array of [src, dst, weight] — directed, one row per direction."""
     N = points.shape[0]
     k = neighbour_indices.shape[1]
 
@@ -19,8 +19,4 @@ def build_graph_vectorized(points, neighbour_indices, neighbour_distances):
     j_indices = j_indices[mask]
     edge_weights = edge_weights[mask]
 
-    a = np.minimum(i_indices, j_indices)
-    b = np.maximum(i_indices, j_indices)
-    _, unique_idx = np.unique(np.stack([a, b], axis=1), axis=0, return_index=True)
-
-    return np.stack([a[unique_idx], b[unique_idx], edge_weights[unique_idx]], axis=1)
+    return np.stack([i_indices, j_indices, edge_weights], axis=1)

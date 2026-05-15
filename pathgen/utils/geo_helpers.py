@@ -14,7 +14,8 @@ def compute_edge_weight_vectorized(i_indices, j_indices, dists, points):
     slope_degrees = np.degrees(np.arctan(np.abs(dz) / horizontal_dists))
     mask = slope_degrees <= MAX_SLOPE_DEG
 
-    slope_costs = (slope_degrees / MAX_SLOPE_DEG) * SLOPE_MULTIPLIER
+    signed_slope = np.degrees(np.arctan(dz / horizontal_dists))
+    slope_costs = np.clip((signed_slope / MAX_SLOPE_DEG) * SLOPE_MULTIPLIER, 0, SLOPE_MULTIPLIER)
     edge_weight = dists * (1 + slope_costs)
     edge_weight[~mask] = np.inf
 

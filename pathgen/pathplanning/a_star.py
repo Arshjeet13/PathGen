@@ -1,7 +1,6 @@
 import math
 import rustworkx as rx
 
-
 def build_graph_from_edges(edges_array, num_nodes):
     graph = rx.PyDiGraph()
     for node_idx in range(num_nodes):
@@ -11,13 +10,10 @@ def build_graph_from_edges(edges_array, num_nodes):
         v = int(edge[1])
         w = float(edge[2])
         graph.add_edge(u, v, w)
-        graph.add_edge(v, u, w)
     return graph
 
 
 def a_star(graph, nodes, start_node_idx, target_node_idx, z_scale=1.0):
-    # z_scale must match the scaling used during edge-weight computation,
-    # otherwise the heuristic can overestimate and break A*'s admissibility.
     def goal_fn(current_node_idx):
         return current_node_idx == target_node_idx
 
