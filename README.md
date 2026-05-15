@@ -27,9 +27,6 @@ python scripts/find_path.py
 # Enter GNSS of start point (lat lon in WGS84 units): 
 # Enter number of targets: 
 # Enter GNSS of target 1 (lat lon in WGS84 units): 
-.
-.
-.
 ```
 
 **Step 3 — visualize:**
