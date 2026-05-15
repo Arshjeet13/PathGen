@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# IDE / editor
+.idea/
+.vscode/
+data/
+.claude
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated pipeline artifacts (nodes/edges/path/visualizer output)
+*.npy
+*.pkl
+scripts/a-star/path_output.html
+artifacts
+
+# Large LiDAR inputs (GitHub blocks single files > 100 MB)
+*.laz
