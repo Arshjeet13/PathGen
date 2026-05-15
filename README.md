@@ -105,6 +105,7 @@ Loads the prebuilt graph and runs A* between GNSS waypoints.
 - Saves the resulting path to `artifacts/path.npy`
 
 **This step can be re-run with different waypoints without rebuilding the graph (i.e. step1 only needs to be completed once for a given dataset)**
+Note that the path is constructed in the order in which the input targets are provided.
 
 **3. Visualize** (`scripts/visualize.py`)
 
