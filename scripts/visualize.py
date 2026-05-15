@@ -14,6 +14,7 @@ from pathgen.config import (
     NEAREST_NODES_PATH,
     VISUALIZATION_PATH,
     META_PATH,
+    PATH_CSV_PATH,
 )
 from pathgen.viz.visualizer import render_path
 
@@ -31,8 +32,9 @@ def main():
     start_idx = nearest_nodes[1][0]
     target_indices = [entry[0] for entry in nearest_nodes[2:]]
 
-    render_path(nodes, path_array, start_idx, target_indices, VISUALIZATION_PATH, epsg)
+    render_path(nodes, path_array, start_idx, target_indices, VISUALIZATION_PATH, epsg, PATH_CSV_PATH)
     print(f"Wrote {VISUALIZATION_PATH}. Open it in a browser.")
+    print(f"Wrote {PATH_CSV_PATH}")
 
 
 if __name__ == "__main__":

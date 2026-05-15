@@ -18,6 +18,7 @@ EDGES_PATH = ARTIFACTS_DIR / "edges.npy"
 PATH_PATH = ARTIFACTS_DIR / "path.npy"
 NEAREST_NODES_PATH = ARTIFACTS_DIR / "nearest_nodes.pkl"
 VISUALIZATION_PATH = ARTIFACTS_DIR / "path_output.html"
+PATH_CSV_PATH = ARTIFACTS_DIR / "path_latlon.csv"
 META_PATH = ARTIFACTS_DIR / "meta.json"
 
 # Rover reference (not consumed by code; kept for project notes)

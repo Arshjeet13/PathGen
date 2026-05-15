@@ -1,3 +1,5 @@
+import csv
+
 import folium
 from pyproj import Transformer
 
@@ -8,7 +10,14 @@ def _node_to_latlon(node_idx, nodes, transformer):
     return lat, lon
 
 
-def render_path(nodes, path_array, start_node_idx, target_node_indices, output_path, epsg):
+def save_path_csv(path_coords, csv_path):
+    with open(csv_path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["lat", "lon"])
+        writer.writerows(path_coords)
+
+
+def render_path(nodes, path_array, start_node_idx, target_node_indices, output_path, epsg, csv_path=None):
     transformer = Transformer.from_crs(f"EPSG:{epsg}", "EPSG:4326", always_xy=True)
 
     path_coords = []
@@ -44,3 +53,6 @@ def render_path(nodes, path_array, start_node_idx, target_node_indices, output_p
     ).add_to(m)
 
     m.save(str(output_path))
+
+    if csv_path is not None:
+        save_path_csv(path_coords, csv_path)
