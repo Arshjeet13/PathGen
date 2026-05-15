@@ -3,8 +3,13 @@ import rustworkx as rx
 
 def build_graph_from_edges(edges_array, num_nodes):
     graph = rx.PyDiGraph()
-    graph.add_nodes_from(range(num_nodes))
-    graph.add_edges_from(edges_array.tolist())
+    for node_idx in range(num_nodes):
+        graph.add_node(node_idx)
+    for edge in edges_array:
+        u = int(edge[0])
+        v = int(edge[1])
+        w = float(edge[2])
+        graph.add_edge(u, v, w)
     return graph
 
 
