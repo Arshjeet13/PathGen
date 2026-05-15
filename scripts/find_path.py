@@ -2,6 +2,7 @@
 import sys
 import json
 import pickle
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -31,8 +32,10 @@ def main():
         meta = json.load(f)
     epsg = meta["epsg"]
 
+    t0 = time.perf_counter()
     nodes = np.load(NODES_PATH)
     edges = np.load(EDGES_PATH)
+    print(f"Load artifacts : {time.perf_counter() - t0:.2f}s  ({len(nodes)} nodes, {len(edges)} edges)")
 
     lat, lon = _read_gps("Enter GPS of start point (lat lon): ")
     sx, sy = gnss_to_xy(lat, lon, epsg)
@@ -51,7 +54,9 @@ def main():
     with open(NEAREST_NODES_PATH, "wb") as f:
         pickle.dump(nearest_nodes, f)
 
+    t0 = time.perf_counter()
     graph = build_graph_from_edges(edges, len(nodes))
+    print(f"Build graph    : {time.perf_counter() - t0:.2f}s")
 
     pairs = []
     if target_indices:
@@ -59,7 +64,9 @@ def main():
         for i in range(len(target_indices) - 1):
             pairs.append((target_indices[i], target_indices[i + 1]))
 
+    t0 = time.perf_counter()
     path = [a_star(graph, nodes, s, t, z_scale=Z_SCALE) for s, t in pairs]
+    print(f"A*             : {time.perf_counter() - t0:.2f}s  ({len(path)} segments)")
 
     path_array = np.array([list(segment) for segment in path], dtype=object)
     np.save(PATH_PATH, path_array)
