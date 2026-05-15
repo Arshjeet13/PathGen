@@ -3,6 +3,7 @@
 Autonomous path generation for the Wisconsin Robotics rover. Takes a LiDAR scan of terrain as input and finds a traversable path between GNSS (WGS84 lat/lon) waypoints, avoiding slopes too steep for the rover.
 
 ![Sample path](sample_path_outputs/madison_campus.png)
+The shortest path from my dorm to Kohl Centre to College Library to Morgridge Hall
 
 ## Setup
 
